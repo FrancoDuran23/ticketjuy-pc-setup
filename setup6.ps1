@@ -3,9 +3,11 @@
 # Usage (admin PowerShell):
 #   powershell -ExecutionPolicy Bypass -File C:\ticketjuy\setup6.ps1 -Gist <gist-id>
 #   powershell -ExecutionPolicy Bypass -File C:\ticketjuy\setup6.ps1 -File C:\ticketjuy\mail.txt
+#   powershell -ExecutionPolicy Bypass -File C:\ticketjuy\setup6.ps1 -ResendKey re_xxx   (solo cambia la clave de Resend, resto del .env igual)
 param(
   [string]$Gist,
   [string]$File,
+  [string]$ResendKey,
   [string]$To = 'francoduran232@gmail.com'
 )
 $ErrorActionPreference = 'Continue'
@@ -34,7 +36,9 @@ if ($Gist) {
 } elseif ($File) {
   if (-not (Test-Path $File)) { throw "File not found: $File" }
   $text = Get-Content $File -Raw
-} else { throw 'Pass -Gist <id> or -File <path>' }
+} elseif ($ResendKey) {
+  $text = (Get-Content $envFile -Raw) + "`nDJANGO_EMAIL_HOST_PASSWORD=$($ResendKey.Trim())`n"
+} else { throw 'Pass -Gist <id>, -File <path> or -ResendKey <key>' }
 
 $allowed = '^(DJANGO_EMAIL_(HOST|PORT|HOST_USER|HOST_PASSWORD|USE_TLS)|DJANGO_EMAIL_FALLBACK_(HOST|PORT|HOST_USER|HOST_PASSWORD|USE_TLS)|DJANGO_DEFAULT_FROM_EMAIL|DJANGO_TICKETS_REPLY_TO)$'
 $kv = [ordered]@{}
