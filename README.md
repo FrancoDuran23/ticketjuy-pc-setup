@@ -45,3 +45,11 @@ Sobre `qrhora3`, solo front. En la lista de entradas de la fecha el cartel "Vál
 ```powershell
 irm https://raw.githubusercontent.com/FrancoDuran23/ticketjuy-pc-setup/qrhora4/qrhora4.ps1 | iex
 ```
+
+## portada1.ps1: la cuenta regresiva sigue a cada fecha y las gratis dicen "Entradas free"
+
+Sobre `qrhora4`, solo front. En la portada, al deslizar entre fechas, la cuenta regresiva quedaba fija en la primera fecha; ahora muestra la de la fecha que está en el medio y cambia al deslizar. Las fechas con todas las entradas gratis decían "Entradas desde $ 0" / "Comprar entradas · desde $ 0": ahora dicen "Entradas free" en la tarjeta del carrusel (y en la lista de fechas de otros venues), y el botón de abajo de la fecha dice "Obtener entradas free" con "Entradas free" debajo. Si la fecha tiene entradas gratis y pagas, muestra "Entradas desde $ X" (la paga más barata) y "Hay entradas free". Comprueba que `ticket-picker.tsx` sea el de qrhora4, hace backup de los 5 archivos, reconstruye el front, verifica (front `/` 200, API 200, hashes, marcador `Obtener entradas free` en el build) y revierte si algo falla. Imprime `PORTADA1 OK: ...` o `PORTADA1 FAIL: ...`. No contiene secretos.
+
+```powershell
+irm https://raw.githubusercontent.com/FrancoDuran23/ticketjuy-pc-setup/portada1/portada1.ps1 | iex
+```
