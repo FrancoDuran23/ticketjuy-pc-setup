@@ -37,3 +37,11 @@ Sobre `qrhora1`. Las tandas con "Válida hasta" muestran al comprador la hora **
 ```powershell
 irm https://raw.githubusercontent.com/FrancoDuran23/ticketjuy-pc-setup/qrhora3/qrhora3.ps1 | iex
 ```
+
+## qrhora4.ps1: el cartel "Válida hasta" en un renglón propio
+
+Sobre `qrhora3`, solo front. En la lista de entradas de la fecha el cartel "Válida hasta las 02:00 del sáb 12/12" estaba apretado al lado de los botones − 0 + y se partía en dos renglones. Ahora va en un renglón propio de lado a lado, debajo del nombre, el precio y los botones, como un cartelito con fondo suave. También evita que "del sáb 12/12" se corte en el resumen del pedido y en el cartel del QR. No cambia textos ni fechas. Hace backup de los 3 archivos, reconstruye el front, verifica (front `/` 200, hashes, marcador `vu-pill` en el build) y revierte si algo falla. Imprime `QRHORA4 OK: ...` o `QRHORA4 FAIL: ...`. No contiene secretos.
+
+```powershell
+irm https://raw.githubusercontent.com/FrancoDuran23/ticketjuy-pc-setup/qrhora4/qrhora4.ps1 | iex
+```
