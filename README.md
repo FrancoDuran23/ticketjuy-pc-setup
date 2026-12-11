@@ -21,3 +21,11 @@ Cada tanda puede tener una hora opcional hasta la que vale su QR en la puerta (p
 ```powershell
 irm https://raw.githubusercontent.com/FrancoDuran23/ticketjuy-pc-setup/qrhora1/qrhora.ps1 | iex
 ```
+
+## qrhora2.ps1: arreglo de la caída al tipear la fecha del evento
+
+Arreglo urgente solo de front (sobre `qrhora1`). Al escribir la fecha a mano en "Nuevo evento", el navegador pasa por años intermedios (0002, 0020, 0202...); el panel armaba un ISO inválido para la vista previa "Se muestra como" y `Intl` tiraba `Invalid time value`, lo que rompía toda la página ("This page couldn't load"). Pasaba con o sin "Válida hasta" (ya existía antes de `qrhora1`). Ahora una fecha incompleta o fuera de 2000-2100 no muestra vista previa ni aviso (nunca tira) y al guardar dice "Fecha no válida. Revisá el año.". Hace backup de los 4 archivos, reconstruye el front, verifica y revierte si algo falla. Imprime `QRHORA2 OK: ...` o `QRHORA2 FAIL: ...`. No contiene secretos. Prueba en `qrhora2/tests/`.
+
+```powershell
+irm https://raw.githubusercontent.com/FrancoDuran23/ticketjuy-pc-setup/qrhora2/qrhora2.ps1 | iex
+```
