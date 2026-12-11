@@ -29,3 +29,11 @@ Arreglo urgente solo de front (sobre `qrhora1`). Al escribir la fecha a mano en 
 ```powershell
 irm https://raw.githubusercontent.com/FrancoDuran23/ticketjuy-pc-setup/qrhora2/qrhora2.ps1 | iex
 ```
+
+## qrhora3.ps1: el comprador ve hasta qué hora vale su entrada
+
+Sobre `qrhora1`. Las tandas con "Válida hasta" muestran al comprador la hora **y el día** ("Válida hasta las 02:00 del sáb 12/12", ya resuelto con la regla de la noche): en la lista de entradas, en el resumen del checkout (cartel "Ojo con el horario", visible también en el celu), en la página del pedido (reserva y entradas emitidas, gratis o pagas) y en cada entrada con QR. Los items del pedido de la API traen `validUntil`, y el mail de entradas (gratis y pago) lleva un cartel destacado. Sin límite no se muestra nada. No hay PDF ni Wallet (el botón de Wallet de la demo es un cartel de "próximamente"). Hace backup de los archivos del back y del front, reconstruye `web` y el front, verifica y revierte si algo falla; no toca la base. Imprime `QRHORA3 OK: ...` o `QRHORA3 FAIL: ...`. No contiene secretos. Pruebas en `qrhora3/tests/`.
+
+```powershell
+irm https://raw.githubusercontent.com/FrancoDuran23/ticketjuy-pc-setup/qrhora3/qrhora3.ps1 | iex
+```
